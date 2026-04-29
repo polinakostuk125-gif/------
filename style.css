@@ -1,0 +1,323 @@
+@import url('https://fonts.googleapis.com/css2?family=Philosopher:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+@font-face {
+  font-family: "Philosopher", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.hide {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  font-family: Philosopher, sans-serif;
+  background-image: url('георг графия.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: background-image 0.5s ease;
+}
+
+.title {
+  color: rgb(0, 0, 0);
+}
+
+.subtitle {
+  color: rgb(0, 0, 0);
+
+}
+
+.app-container {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: background-image 0.5s ease;
+}
+
+.screen {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: background-image 0.5s ease;
+}
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.modal-content {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  max-width: 400px;
+  text-align: center;
+}
+
+/* j
+ .answer-btn {
+  display: block;
+  width: 250px;
+  margin: 10px;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.correct {
+  background-color: #4CAF50 !important;
+  color: white;
+}
+
+.wrong {
+  background-color: #f44336 !important;
+  color: white;
+} */
+
+.answer-btn {
+  font-family: Philosopher;
+  background-color: rgb(151, 129, 79);
+  border: 1px solid #000000;
+  color: #0e0e0e;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 10px;
+  text-align: center;
+  margin: 10px;
+  transition: all 300ms cubic-bezier(.23, 1, 0.32, 1);
+  border-radius: 10px;
+}
+
+.answer-btn:disabled {
+  pointer-events: none;
+}
+
+.answer-btn:hover {
+  color: #fff;
+  background-color: #b5a9a9;
+  box-shadow: rgba(31, 18, 1, 0.5) 0 8px 10px;
+  transform: translateY(-4px);
+}
+
+.answer-btn:active {
+  box-shadow: none;
+  transform: translateY(0);
+}
+
+.correct {
+  background-color: #4CAF50 !important;
+  color: rgb(0, 0, 0);
+}
+
+.wrong {
+  background-color: #f44336 !important;
+  color: white;
+}
+
+#start-btn,
+#restart-btn {
+  font-family: Philosopher;
+  position: relative;
+  width: 120px;
+  height: 40px;
+  background-color: #000;
+  display: flex;
+  align-items: center;
+  color: white;
+  flex-direction: column;
+  justify-content: center;
+  border: none;
+  padding: 12px;
+  gap: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#start-btn::before,
+#restart-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  left: -4px;
+  top: -1px;
+  margin: auto;
+  width: 128px;
+  height: 48px;
+  border-radius: 10px;
+  background: linear-gradient(-45deg, #e81cff 0%, #40c9ff 100%);
+  z-index: -10;
+  pointer-events: none;
+  transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#start-btn::after,
+#restart-btn::after {
+  content: "";
+  z-index: -1;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(-45deg, #fc00ff 0%, #00dbde 100%);
+  transform: translate3d(0, 0, 0) scale(0.95);
+  filter: blur(20px);
+}
+
+#start-btn:hover::after,
+#restart-btn:hover::after {
+  filter: blur(30px);
+}
+
+#start-btn:hover::before,
+#restart-btn:hover::before {
+  transform: rotate(-180deg);
+}
+
+#start-btn:active::before,
+#restart-btn:active::before {
+  scale: 0.7;
+}
+
+#next-question-btn {
+  padding-left: 33px;
+  padding-right: 33px;
+  padding-bottom: 16px;
+  padding-top: 16px;
+  border-radius: 9px;
+  background: #70e8ec;
+  border: none;
+  font-family: inherit;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.4s;
+}
+
+#next-question-btn:hover {
+  box-shadow: 7px 5px 56px -14px #1b1d02;
+}
+
+#next-question-btn:active {
+  transform: scale(0.97);
+  box-shadow: 7px 5px 56px -10px #000000;
+}
+
+
+
+
+.button {
+  display: inline-block;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #fff;
+  background-color: #3dda5f;
+  border: none;
+  border-radius: 50px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.button::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background-color: rgba(64, 255, 105, 0.247);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: all 0.4s ease;
+  z-index: -1;
+}
+
+.button::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: linear-gradient(45deg, rgba(255, 255, 255, 0.2) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, 0.2) 50%, rgba(255, 255, 255, 0.2) 75%, transparent 75%, transparent);
+  background-size: 30px 30px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.button:hover {
+  background-color: #17772f;
+  transform: scale(1.1) rotate(5deg);
+  box-shadow: 0 8px 12px rgba(0, 0, 0, 0.3);
+}
+
+.button:hover::before {
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.button:hover::after {
+  opacity: 1;
+}
+
+.button:active {
+  background-color: #1c8f3e;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+  transform: translateY(2px);
+}
+
+.screen-content {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 40px 60px;
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  color: #fff;
+  text-align: center;
+}
+
+.screen-content h2 {
+  margin: 0;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+.screen-content .result-text,
+.screen-content .subtitle {
+  font-size: 24px;
+  font-weight: bold;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+}
